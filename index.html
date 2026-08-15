@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Barbearia dos Amigos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0e0e0e;color:#fff}
+header{background:linear-gradient(135deg,#171717,#050505);padding:28px 18px;text-align:center;border-bottom:2px solid #c99a3d}
+.logo{width:86px;height:86px;margin:auto;border:3px solid #c99a3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px}
+h1{margin:12px 0 4px;font-size:28px}.sub{color:#c99a3d}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:#181818;border:1px solid #292929;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 25px #0006}
+h2{margin-top:0;color:#c99a3d}.service{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #292929}.service:last-child{border:0}
+button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:10px;background:#c99a3d;color:#111;font-size:16px;font-weight:bold}
+button.secondary{background:#292929;color:#fff}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#0f0f0f;color:#fff;margin:6px 0 12px}
+.info{line-height:1.7;color:#ddd}.status{padding:10px;border-radius:10px;background:#102315;color:#8ee79d}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✂</div>
+  <h1>Barbearia dos Amigos</h1>
+  <div class="sub">Seu estilo. Nossa amizade.</div>
+</header>
+
+<main>
+<section class="card">
+<h2>Agende seu horário</h2>
+<label>Nome</label><input id="nome" placeholder="Seu nome">
+<label>Serviço</label>
+<select id="servico">
+<option>Corte de cabelo</option><option>Barba</option><option>Corte + Barba</option><option>Acabamento</option>
+</select>
+<label>Data</label><input id="data" type="date">
+<label>Horário</label><input id="hora" type="time">
+<button onclick="agendar()">Agendar pelo WhatsApp</button>
+</section>
+
+<section class="card">
+<h2>Serviços</h2>
+<div class="service"><span>Corte de cabelo</span><b>R$ 25</b></div>
+<div class="service"><span>Barba</span><b>R$ 20</b></div>
+<div class="service"><span>Corte + Barba</span><b>R$ 40</b></div>
+<div class="service"><span>Acabamento</span><b>R$ 15</b></div>
+</section>
+
+<section class="card">
+<h2>Horários de funcionamento</h2>
+<div class="status">Atendimento com horário agendado</div>
+<p class="info">
+<b>Quarta-feira:</b> 08:00–12:00 e 14:00–17:00<br>
+<b>Sexta-feira:</b> 08:00–12:00 e 14:00–18:00<br>
+<b>Domingo:</b> meio período — horário a confirmar
+</p>
+</section>
+
+<section class="card">
+<h2>Fale conosco</h2>
+<p class="info">Clique abaixo para falar diretamente com a Barbearia dos Amigos.</p>
+<button class="secondary" onclick="abrirWhatsApp()">WhatsApp</button>
+</section>
+</main>
+
+<footer>© 2026 Barbearia dos Amigos</footer>
+
+<script>
+const WHATSAPP = "5500000000000"; // Troque pelo número da barbearia, com DDI +55.
+
+function abrirWhatsApp(){
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Olá! Gostaria de agendar um horário na Barbearia dos Amigos."),"_blank");
+}
+function agendar(){
+  const nome=document.getElementById("nome").value.trim();
+  const servico=document.getElementById("servico").value;
+  const data=document.getElementById("data").value;
+  const hora=document.getElementById("hora").value;
+  if(!nome||!data||!hora){alert("Preencha nome, data e horário.");return}
+  const d=new Date(data+"T12:00:00");
+  const dias=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  const dia=dias[d.getDay()];
+  const texto=`Olá! Sou ${nome}. Quero agendar ${servico} para ${dia}, ${data.split("-").reverse().join("/")} às ${hora}.`;
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(texto),"_blank");
+}
+</script>
+</body>
+</html>
